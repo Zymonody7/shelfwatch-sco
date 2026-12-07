@@ -7,10 +7,6 @@ services:
       - "host.docker.internal:host-gateway"
     ports:
       - 1972:1972
-    volumes:
-      - ./external:/external
-    environment:
-      - ISC_DATA_DIRECTORY=/external/dur
 
   webgateway:
     build:
