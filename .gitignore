@@ -1,0 +1,6 @@
+external/
+webgateway/durable/
+.env
+node_modules/
+dist/
+.DS_Store
