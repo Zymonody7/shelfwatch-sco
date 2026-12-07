@@ -1,0 +1,7 @@
+.git/
+external/
+webgateway/durable/
+frontend/node_modules/
+frontend/dist/
+docs/screenshots/
+.DS_Store

@@ -25,7 +25,16 @@ ClassMethod Run(pDataDir As %String = "/home/irisowner/shelfwatch/data") As %Sta
         write "  Weather load: ",wRes,!
 
         write "[ShelfWatch] 5. Building built-in and ShelfWatch DeepSee cubes ...",!
-        for cube = "SupplyShipmentCube","ProductInventoryCube","SalesOrderCube","SalesOrderLineCube","IssueCube","ConsolidatedInventoryCube","PredictedInventoryCube","SalesShipmentCube","ShelfWatchInventoryCube","ShelfWatchRevenueCube","ShelfWatchHumidityCube" {
+        set buildBuiltin = ..NeedsBuiltinCubeBuild()
+        if buildBuiltin {
+            for cube = "SupplyShipmentCube","ProductInventoryCube","SalesOrderCube","SalesOrderLineCube","IssueCube","ConsolidatedInventoryCube","PredictedInventoryCube","SalesShipmentCube" {
+                set sc = ##class(%DeepSee.Utils).%BuildCube(cube, 1, 0)
+                write "  Cube ",cube," -> ",$SELECT($$$ISOK(sc):"OK",1:$SYSTEM.Status.GetErrorText(sc)),!
+            }
+        } else {
+            write "  Built-in SCO cubes already populated and healthy; skipping rebuild.",!
+        }
+        for cube = "ShelfWatchInventoryCube","ShelfWatchRevenueCube","ShelfWatchHumidityCube" {
             set sc = ##class(%DeepSee.Utils).%BuildCube(cube, 1, 0)
             write "  Cube ",cube," -> ",$SELECT($$$ISOK(sc):"OK",1:$SYSTEM.Status.GetErrorText(sc)),!
         }
@@ -125,7 +134,31 @@ ClassMethod EnsureWeatherModel() As %String [ Language = python ]
     }
     st2, body2 = call("POST", "/objects", model)
     print(f"  POST /scmodel/v1/objects WeatherReading -> HTTP {st2}: {body2[:200]}")
+    st3, body3 = call("POST", "/updatecustomapi", {})
+    print(f"  POST /scmodel/v1/updatecustomapi -> HTTP {st3}: {body3[:200]}")
     return body2
+}
+
+ClassMethod NeedsBuiltinCubeBuild() As %Boolean [ Language = python ]
+{
+    import base64, json, urllib.request, iris
+    try:
+        cnt = int(list(iris.sql.exec("SELECT COUNT(*) FROM SC_Data.SalesOrder"))[0][0])
+        if cnt < 3620:
+            return 1
+        auth = base64.b64encode(b"SuperUser:SYS").decode()
+        for kpi in ("SupplierOnTimeDelivery", "LateOpenSalesOrders"):
+            req = urllib.request.Request(
+                f"http://localhost:52773/api/SC/scbi/v1/kpi/values/{kpi}",
+                headers={"Authorization": f"Basic {auth}"},
+            )
+            with urllib.request.urlopen(req, timeout=10) as resp:
+                data = json.loads(resp.read().decode())
+                if not data.get("values"):
+                    return 1
+        return 0
+    except Exception:
+        return 1
 }
 
 ClassMethod EnsureBusinessKpis() As %String [ Language = python ]

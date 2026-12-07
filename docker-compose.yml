@@ -2,6 +2,7 @@ services:
   sco:
     build: .
     hostname: "sco"
+    command: ["-a", "/home/irisowner/shelfwatch/bootstrap.sh"]
     extra_hosts:
       - "host.docker.internal:host-gateway"
     ports:
@@ -12,7 +13,9 @@ services:
       - ISC_DATA_DIRECTORY=/external/dur
 
   webgateway:
-    image: containers.intersystems.com/intersystems/webgateway:2026.1
+    build:
+      context: .
+      dockerfile: Dockerfile.webgateway
     init: true
     container_name: webgateway
     hostname: webgateway
@@ -26,9 +29,5 @@ services:
       - type: bind
         source: ./webgateway
         target: /webgateway-shared
-      - type: bind
-        source: ./frontend/dist
-        target: /var/www/html/shelfwatch
-        read_only: true
     depends_on:
       - sco
