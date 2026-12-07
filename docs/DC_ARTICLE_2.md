@@ -29,4 +29,4 @@ cd shelfwatch-sco
 docker compose up -d --build
 ```
 
-Then open <http://localhost:52773/shelfwatch/> (or check out the live Online Demo at `<ADD_ONLINE_DEMO_URL>`).
+Then open <http://localhost:52773/shelfwatch/> (or try the live Online Demo at <http://82.157.10.235:52773/shelfwatch/>).

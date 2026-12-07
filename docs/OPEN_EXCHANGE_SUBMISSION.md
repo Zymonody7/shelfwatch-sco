@@ -14,9 +14,9 @@ ShelfWatch turns CrunchCo's raw purchase orders, supply shipments, lot expiratio
 
 ## Pre-Submission Checklist (Do Before Clicking Submit)
 - [x] Push GitHub repository (`Zymonody7/shelfwatch-sco`) and verify `README.md` renders screenshots cleanly.
-- [ ] File the 2 bug reports from `docs/BUG_REPORTS.md` on `intersystems-community/sco-bug-reports` and paste the issue URLs into `README.md` Bonus Table.
+- [x] File the 2 bug reports from `docs/BUG_REPORTS.md` on `intersystems-community/sco-bug-reports` and paste the issue URLs into `README.md` Bonus Table (`#40`, `#41`).
 - [x] Pick and implement/link 1 relevant `ideas.intersystems.com` Community Idea in `README.md` Bonus Table (+4 pts) — implemented [**DPI-I-282: PDF reports for IRIS BI**](https://ideas.intersystems.com/ideas/DPI-I-282).
-- [ ] Host Online Demo on a public VM (`docker compose up -d --build`) and add URL to `README.md` (+2 pts).
+- [x] Host Online Demo on a public VM (`docker compose up -d --build`) and add URL to `README.md` (`http://82.157.10.235:52773/shelfwatch/`).
 - [ ] Upload `docs/shelfwatch-demo.mp4` to YouTube, and paste link in `README.md` & `DC_ARTICLE_2.md` (+3 pts).
 - [ ] Publish `docs/DC_ARTICLE_1.md` and `docs/DC_ARTICLE_2.md` on Developer Community (+3 pts total).
 - [ ] Complete the official Holiday Rush contest survey (+1 pt).

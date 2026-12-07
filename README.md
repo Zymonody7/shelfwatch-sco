@@ -34,7 +34,8 @@ docker compose up -d --build
 
 Startup automatically configures IRIS namespace `SC`, registers the custom `WeatherReading` SCO Data Model object, loads all 17 CrunchCo CSVs plus the 48-hour Harrisburg weather dataset, compiles and builds 11 DeepSee Cubes, registers 5 native SCO Business KPIs, wires the Interoperability weather service into `SC.Core.BP.SCDefaultProduction`, and serves the React dashboard on WebGateway port `52773`.
 
-- **ShelfWatch App:** <http://localhost:52773/shelfwatch/> *(no login required)*
+- **Live Public Demo:** <http://82.157.10.235:52773/shelfwatch/> *(no login required)*
+- **ShelfWatch Local App:** <http://localhost:52773/shelfwatch/> *(no login required)*
 - **SCO Management Portal (`SC` namespace):** <http://localhost:52773/csp/sys/%25CSP.Portal.Home.zen?$NAMESPACE=SC> (`SuperUser` / `SYS`)
 - **SCO DeepSee / BI Portal:** enabled on `/csp/sc` (`DeepSeeEnabled=1`)
 
@@ -128,8 +129,8 @@ curl -s -u SuperUser:SYS "http://localhost:52773/api/SC/scbi/v1/kpi/values/Suppl
 | **Embedded Python** | 3 | Implemented | `[ Language = python ]` across [`Loader.cls`](src/ShelfWatch/Loader.cls), [`Planner.cls`](src/ShelfWatch/Analytics/Planner.cls), [`WeatherPollService.cls`](src/ShelfWatch/Interop/WeatherPollService.cls), [`HumidityAlertProcess.cls`](src/ShelfWatch/Interop/HumidityAlertProcess.cls), and [`Setup.cls`](src/ShelfWatch/Setup.cls) |
 | **Docker Container Usage** | 2 | Implemented | Multi-stage [`Dockerfile.webgateway`](Dockerfile.webgateway), [`Dockerfile`](Dockerfile) extending `supplychainorchestrator-community:2026.1-1.7.3`, and zero-touch [`docker-compose.yml`](docker-compose.yml) |
 | **IPM Package Deployment** | 2 | Manifest included | [`module.xml`](module.xml) (`shelfwatch` 1.0.0 ZPM package); note SCO CE `2026.1-1.7.3` ships without IPM pre-installed (`sco-bug-reports#33`) |
-| **Find a Bug in SCO** | 3 | Ready to file (2 bugs) | Two verified non-duplicate SCO CE `2026.1-1.7.3` bugs documented in [`docs/BUG_REPORTS.md`](docs/BUG_REPORTS.md) *(link GitHub issue URLs once filed)* |
-| **Online Demo** | 2 | Ready for cloud deploy | Single `docker compose up -d --build` serves both `/shelfwatch/` and SCO on port `52773` *(add public URL once hosted)* |
+| **Find a Bug in SCO** | 3 | Filed (2 verified bugs) | Issue [#40](https://github.com/intersystems-community/sco-bug-reports/issues/40) (`DSTIME=AUTO` omitted on custom objects) & Issue [#41](https://github.com/intersystems-community/sco-bug-reports/issues/41) (`irispython` `ModuleNotFoundError` on `arm64`) — full repro in [`docs/BUG_REPORTS.md`](docs/BUG_REPORTS.md) |
+| **Online Demo** | 2 | **Live** | Public interactive dashboard: [**http://82.157.10.235:52773/shelfwatch/**](http://82.157.10.235:52773/shelfwatch/) |
 | **Implement an InterSystems Community Idea** | 4 | **Implemented** | Implements [**DPI-I-282: PDF reports for IRIS BI**](https://ideas.intersystems.com/ideas/DPI-I-282) (`Community Opportunity`) — interactive widget organizer & pure-Python PDF 1.4 report generator ([`PdfReport.cls`](src/ShelfWatch/Analytics/PdfReport.cls), [`PdfReportModal.tsx`](frontend/src/components/PdfReportModal.tsx), `POST /api/shelfwatch/v1/reports/pdf`) |
 | **Video Demo** | 3 | Recorded (ready to upload) | Narrated ~2m demo MP4 generated at `docs/shelfwatch-demo.mp4` via [`scripts/record_demo_video.py`](scripts/record_demo_video.py) following [`docs/DEMO_VIDEO_SCRIPT.md`](docs/DEMO_VIDEO_SCRIPT.md) *(add YouTube link once uploaded)* |
 | **First Article on Developer Community** | 2 | Draft ready | Technical architecture article in [`docs/DC_ARTICLE_1.md`](docs/DC_ARTICLE_1.md) *(add DC URL once posted)* |
