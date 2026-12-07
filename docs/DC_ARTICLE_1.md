@@ -58,7 +58,15 @@ Two operational workflows tie the analytics together:
 
 ---
 
-## 4. Lessons Learned Building on SCO CE `2026.1-1.7.3`
+## 4. Implementing Community Idea `DPI-I-282` (PDF Reports for IRIS BI)
+
+Warehouse managers rarely forward a browser URL to finance or regional ops—they attach a crisp PDF summary to Monday's dispatch email. ShelfWatch implements [**DPI-I-282 — PDF reports for IRIS BI**](https://ideas.intersystems.com/ideas/DPI-I-282):
+- On the frontend (`PdfReportModal.tsx`), Sam can title the report, toggle any of the 6 IRIS BI / SCO widgets, and reorder them with Up/Down controls.
+- On the backend (`ShelfWatch.Analytics.PdfReport` + `POST /api/shelfwatch/v1/reports/pdf`), Embedded Python renders a multi-page PDF 1.4 document with live SCO KPIs, vector revenue/SLA bar charts, open `SC.Data.Issue` rows, and FEFO bottlenecks—with zero external PDF binary dependencies.
+
+---
+
+## 5. Lessons Learned Building on SCO CE `2026.1-1.7.3`
 
 Along the way we verified several practical guardrails on the Community Edition image (and documented two new non-duplicate bug reports in `docs/BUG_REPORTS.md`):
 1. Enable `DeepSeeEnabled = 1` on `/csp/sc` and clear `ChangePassword = 0` on `SuperUser` during automated container bootstrap.

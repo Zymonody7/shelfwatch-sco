@@ -35,6 +35,23 @@ def main():
         page.wait_for_timeout(600)
         page.screenshot(path=f"{SHOT_DIR}/01-morning-brief.png", full_page=True)
 
+        # 1b. PDF Report Builder (Idea DPI-I-282)
+        page.get_by_role("button", name="PDF Report", exact=True).click()
+        page.wait_for_selector("text=IRIS BI PDF Report Builder", timeout=10000)
+        page.get_by_role("button", name="Move revenue up").click()
+        page.wait_for_timeout(300)
+        page.screenshot(path=f"{SHOT_DIR}/06-pdf-report-builder.png", full_page=True)
+        with page.expect_download() as dl_info:
+            page.get_by_role("button", name="Export PDF Report").click()
+        dl = dl_info.value
+        dl_path = dl.path()
+        with open(dl_path, "rb") as f:
+            hdr = f.read(8)
+        assert hdr.startswith(b"%PDF-1.4"), f"Unexpected PDF header: {hdr!r}"
+        page.wait_for_selector("text=Downloaded shelfwatch-iris-bi-report.pdf", timeout=10000)
+        page.get_by_role("button", name="Close PDF report builder").click()
+        page.wait_for_timeout(200)
+
         # 2. Pick Desk — Component FEFO (PART004)
         nav = page.get_by_label("Primary navigation")
         nav.get_by_role("button", name="Pick Desk", exact=True).click()

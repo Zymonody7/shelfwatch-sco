@@ -166,6 +166,26 @@ def main():
     v5_rst = (k5_rst.get("values") or [{}])[0].get("value")
     check("WarehouseHumidityAlert restored to 61.9", st == 200 and v5_rst == 61.9, str(k5_rst))
 
+    # 8. Idea DPI-I-282: IRIS BI PDF Report Builder (full + custom subset)
+    for label, payload, min_bytes in [
+        ("PDF full 6-widget report", {"title": "CrunchCo Monday Morning Dispatch", "widgets": ["kpis", "actions", "revenue", "suppliers", "humidity", "fefo"]}, 3000),
+        ("PDF custom 2-widget subset", {"title": "Executive Revenue Brief", "widgets": ["revenue", "suppliers"]}, 1500),
+    ]:
+        req = urllib.request.Request(
+            BASE + "/api/shelfwatch/v1/reports/pdf",
+            data=json.dumps(payload).encode(),
+            headers={"Content-Type": "application/json", "Accept": "application/pdf"},
+            method="POST",
+        )
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            raw_pdf = resp.read()
+            ctype = resp.headers.get("Content-Type", "")
+            check(
+                label,
+                resp.status == 200 and "application/pdf" in ctype and raw_pdf.startswith(b"%PDF-1.4") and len(raw_pdf) >= min_bytes,
+                f"status={resp.status} ctype={ctype} bytes={len(raw_pdf)}",
+            )
+
     print("\nALL BACKEND VERIFICATION CHECKS PASSED!")
 
 

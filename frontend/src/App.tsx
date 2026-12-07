@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { getBrief, type BriefResponse, type TabId } from './api/client';
 import { TopNav } from './components/TopNav';
 import { ScoKpiDrawer } from './components/ScoKpiDrawer';
+import { PdfReportModal } from './components/PdfReportModal';
 import { MorningBriefView } from './views/MorningBriefView';
 import { PickDeskView } from './views/PickDeskView';
 import { SuppliersView } from './views/SuppliersView';
@@ -12,6 +13,7 @@ export function App() {
   const [brief, setBrief] = useState<BriefResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [kpiDrawerOpen, setKpiDrawerOpen] = useState(false);
+  const [pdfModalOpen, setPdfModalOpen] = useState(false);
   const [pickBasketId, setPickBasketId] = useState<string | undefined>(undefined);
 
   const loadBrief = useCallback(async () => {
@@ -65,6 +67,7 @@ export function App() {
                 brief={brief}
                 onNavigate={handleNavigate}
                 onOpenKpiDrawer={() => setKpiDrawerOpen(true)}
+                onOpenPdfModal={() => setPdfModalOpen(true)}
                 onRefresh={loadBrief}
               />
             )}
@@ -83,6 +86,11 @@ export function App() {
         open={kpiDrawerOpen}
         onClose={() => setKpiDrawerOpen(false)}
         kpis={brief?.scoKpis ?? []}
+      />
+
+      <PdfReportModal
+        open={pdfModalOpen}
+        onClose={() => setPdfModalOpen(false)}
       />
     </div>
   );

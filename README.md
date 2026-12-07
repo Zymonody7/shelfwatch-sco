@@ -6,8 +6,9 @@
 
 ## Live Views
 
-### 1. Morning Brief — *What Sam sees at 7:00 AM on Monday*
+### 1. Morning Brief & IRIS BI PDF Report Builder (Idea `DPI-I-282`)
 ![ShelfWatch Morning Brief](docs/screenshots/01-morning-brief.png)
+![ShelfWatch PDF Report Builder](docs/screenshots/06-pdf-report-builder.png)
 
 ### 2. Pick Desk — *Next-Expiring Lot (FEFO) with Full Skip Audit & Gift Basket BOM Limits*
 ![ShelfWatch FEFO Pick Desk](docs/screenshots/02-pick-desk-fefo.png)
@@ -103,6 +104,7 @@ Every endpoint is backed live by InterSystems IRIS (`SC` namespace):
 - `GET /api/shelfwatch/v1/humidity` — Harrisburg telemetry timeline & moisture-sensitive parts
 - `POST /api/shelfwatch/v1/humidity/ingest` — `{"mode":"storm","humidityPct":78}` | `{"mode":"live"}` | `{"mode":"reset"}`
 - `GET /api/shelfwatch/v1/issues` & `POST /api/shelfwatch/v1/issues/:uid/resolve`
+- `POST /api/shelfwatch/v1/reports/pdf` — builds and streams a printable multi-page IRIS BI PDF report for any ordered widget subset (`DPI-I-282`)
 - `GET /api/shelfwatch/v1/kpis` — live definitions & values pulled from `/api/SC/scbi/v1`
 
 Quick `curl` test:
@@ -128,8 +130,8 @@ curl -s -u SuperUser:SYS "http://localhost:52773/api/SC/scbi/v1/kpi/values/Suppl
 | **IPM Package Deployment** | 2 | Manifest included | [`module.xml`](module.xml) (`shelfwatch` 1.0.0 ZPM package); note SCO CE `2026.1-1.7.3` ships without IPM pre-installed (`sco-bug-reports#33`) |
 | **Find a Bug in SCO** | 3 | Ready to file (2 bugs) | Two verified non-duplicate SCO CE `2026.1-1.7.3` bugs documented in [`docs/BUG_REPORTS.md`](docs/BUG_REPORTS.md) *(link GitHub issue URLs once filed)* |
 | **Online Demo** | 2 | Ready for cloud deploy | Single `docker compose up -d --build` serves both `/shelfwatch/` and SCO on port `52773` *(add public URL once hosted)* |
-| **Implement an InterSystems Community Idea** | 4 | Pending selection | Link selected `ideas.intersystems.com` idea implemented in ShelfWatch *(update before submission)* |
-| **Video Demo** | 3 | Script ready | 3-minute storyboard in [`docs/DEMO_VIDEO_SCRIPT.md`](docs/DEMO_VIDEO_SCRIPT.md) *(add YouTube link once recorded)* |
+| **Implement an InterSystems Community Idea** | 4 | **Implemented** | Implements [**DPI-I-282: PDF reports for IRIS BI**](https://ideas.intersystems.com/ideas/DPI-I-282) (`Community Opportunity`) — interactive widget organizer & pure-Python PDF 1.4 report generator ([`PdfReport.cls`](src/ShelfWatch/Analytics/PdfReport.cls), [`PdfReportModal.tsx`](frontend/src/components/PdfReportModal.tsx), `POST /api/shelfwatch/v1/reports/pdf`) |
+| **Video Demo** | 3 | Recorded (ready to upload) | Narrated ~2m demo MP4 generated at `docs/shelfwatch-demo.mp4` via [`scripts/record_demo_video.py`](scripts/record_demo_video.py) following [`docs/DEMO_VIDEO_SCRIPT.md`](docs/DEMO_VIDEO_SCRIPT.md) *(add YouTube link once uploaded)* |
 | **First Article on Developer Community** | 2 | Draft ready | Technical architecture article in [`docs/DC_ARTICLE_1.md`](docs/DC_ARTICLE_1.md) *(add DC URL once posted)* |
 | **Second Article on Developer Community** | 1 | Draft ready | Monday-morning video walkthrough companion in [`docs/DC_ARTICLE_2.md`](docs/DC_ARTICLE_2.md) *(add DC URL once posted)* |
 | **Complete the Survey** | 1 | Pending | Complete official contest survey after submission |

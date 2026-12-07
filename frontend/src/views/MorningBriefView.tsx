@@ -8,6 +8,7 @@ import {
   SlidersHorizontal,
   Truck,
   DollarSign,
+  FileDown,
 } from 'lucide-react';
 import {
   BarChart,
@@ -32,6 +33,7 @@ interface MorningBriefViewProps {
   brief: BriefResponse;
   onNavigate: (tab: TabId, context?: { basketId?: string; supplierId?: string }) => void;
   onOpenKpiDrawer: () => void;
+  onOpenPdfModal: () => void;
   onRefresh: () => Promise<void>;
 }
 
@@ -46,6 +48,7 @@ export function MorningBriefView({
   brief,
   onNavigate,
   onOpenKpiDrawer,
+  onOpenPdfModal,
   onRefresh,
 }: MorningBriefViewProps) {
   const [resolvingId, setResolvingId] = useState<string | null>(null);
@@ -113,14 +116,25 @@ export function MorningBriefView({
           </p>
         </div>
 
-        <button
-          type="button"
-          onClick={onOpenKpiDrawer}
-          className="inline-flex shrink-0 items-center gap-2 rounded-lg border border-[#E5E0D5] bg-white px-4 py-2 text-xs font-semibold text-[#16181D] shadow-xs transition hover:border-[#16181D]"
-        >
-          <SlidersHorizontal className="h-3.5 w-3.5 text-[#5C616B]" />
-          <span>Inspect {brief.scoKpis.length} Live SCO KPIs</span>
-        </button>
+        <div className="flex shrink-0 items-center gap-2.5">
+          <button
+            type="button"
+            onClick={onOpenKpiDrawer}
+            className="inline-flex items-center gap-2 rounded-lg border border-[#E5E0D5] bg-white px-4 py-2 text-xs font-semibold text-[#16181D] shadow-xs transition hover:border-[#16181D]"
+          >
+            <SlidersHorizontal className="h-3.5 w-3.5 text-[#5C616B]" />
+            <span>Inspect {brief.scoKpis.length} Live SCO KPIs</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={onOpenPdfModal}
+            className="inline-flex items-center gap-2 rounded-lg bg-[#16181D] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#2C3038]"
+          >
+            <FileDown className="h-3.5 w-3.5" />
+            <span>PDF Report</span>
+          </button>
+        </div>
       </section>
 
       {/* Row 1: 4 Hero Metric Cards */}

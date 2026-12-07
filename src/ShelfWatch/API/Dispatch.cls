@@ -20,6 +20,8 @@ XData UrlMap [ XMLNamespace = "http://www.intersystems.com/urlmap" ]
   <Route Url="/v1/issues" Method="GET" Call="Issues" />
   <Route Url="/v1/issues/:uid/resolve" Method="POST" Call="ResolveIssue" />
   <Route Url="/v1/kpis" Method="GET" Call="Kpis" />
+  <Route Url="/v1/reports/pdf" Method="GET" Call="ExportPdfGet" />
+  <Route Url="/v1/reports/pdf" Method="POST" Call="ExportPdfPost" />
 </Routes>
 }
 
@@ -134,6 +136,48 @@ ClassMethod ResolveIssue(pUid As %String) As %Status
 ClassMethod Kpis() As %Status
 {
     quit ..WriteJson(##class(ShelfWatch.Analytics.Planner).GetKpis())
+}
+
+ClassMethod StreamPdf(pTitle As %String, pWidgetsCsv As %String, pAsOf As %String, pMinDays As %Integer) As %Status
+{
+    set b64 = ##class(ShelfWatch.Analytics.PdfReport).GeneratePdfBase64(pTitle, pWidgetsCsv, pAsOf, pMinDays)
+    set rawBytes = $SYSTEM.Encryption.Base64Decode(b64)
+    set %response.Status = "200 OK"
+    set %response.ContentType = "application/pdf"
+    do %response.SetHeader("Content-Disposition", "attachment; filename=""shelfwatch-iris-bi-report.pdf""")
+    write rawBytes
+    quit $$$OK
+}
+
+ClassMethod ExportPdfGet() As %Status
+{
+    set title = %request.Get("title", "CrunchCo Monday Morning Dispatch")
+    set widgets = %request.Get("widgets", "kpis,actions,revenue,suppliers,humidity,fefo")
+    set asOf = %request.Get("asOf", "2026-12-11")
+    set minDays = +%request.Get("minDays", 21)
+    quit ..StreamPdf(title, widgets, asOf, minDays)
+}
+
+ClassMethod ExportPdfPost() As %Status
+{
+    set body = ..ReadJsonBody()
+    set title = $SELECT(body.%IsDefined("title"): body.title, 1: "CrunchCo Monday Morning Dispatch")
+    set asOf = $SELECT(body.%IsDefined("asOf"): body.asOf, 1: "2026-12-11")
+    set minDays = $SELECT(body.%IsDefined("minDays"): +body.minDays, 1: 21)
+    set widgets = "kpis,actions,revenue,suppliers,humidity,fefo"
+    if body.%IsDefined("widgets") {
+        set wObj = body.widgets
+        if $ISOBJECT(wObj) && wObj.%IsA("%DynamicArray") {
+            set widgets = ""
+            set iter = wObj.%GetIterator()
+            while iter.%GetNext(.k, .v) {
+                set widgets = widgets_$SELECT(widgets="":"",1:",")_v
+            }
+        } elseif '$ISOBJECT(wObj) {
+            set widgets = wObj
+        }
+    }
+    quit ..StreamPdf(title, widgets, asOf, minDays)
 }
 
 }

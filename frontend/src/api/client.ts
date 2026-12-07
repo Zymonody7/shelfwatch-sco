@@ -360,6 +360,23 @@ export function getKpis() {
   return fetchJson<{ kpis: ScoKpi[] }>(`${API_BASE}/kpis`);
 }
 
+export async function exportPdfReport(
+  title: string,
+  widgets: string[],
+  asOf = '2026-12-11',
+  minDays = 21,
+): Promise<Blob> {
+  const res = await fetch(`${API_BASE}/reports/pdf`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Accept: 'application/pdf' },
+    body: JSON.stringify({ title, widgets, asOf, minDays }),
+  });
+  if (!res.ok) {
+    throw new Error(`PDF export failed (HTTP ${res.status})`);
+  }
+  return res.blob();
+}
+
 export function formatCurrency(v: number) {
   return new Intl.NumberFormat('en-US', {
     style: 'currency',
