@@ -135,7 +135,7 @@ curl -s -u SuperUser:SYS "http://localhost:52773/api/SC/scbi/v1/kpi/values/Suppl
 | **Video Demo** | 3 | **Published** | Narrated 2m18s demo uploaded to YouTube: [**Watch on YouTube**](https://youtu.be/b1JrnXAI0sw) ([`docs/DEMO_VIDEO_SCRIPT.md`](docs/DEMO_VIDEO_SCRIPT.md)) |
 | **First Article on Developer Community** | 2 | **Published** | [**Architecture Article on Developer Community**](https://community.intersystems.com/post/shelfwatch-turning-crunchcos-supply-chain-data-monday-morning-control-tower-intersystems-sco) ([`docs/DC_ARTICLE_1.md`](docs/DC_ARTICLE_1.md)) |
 | **Second Article on Developer Community** | 1 | **Published** | [**Video Walkthrough Article on Developer Community**](https://community.intersystems.com/post/watch-shelfwatch-action-2-minutes-sam-monday-morning) ([`docs/DC_ARTICLE_2.md`](docs/DC_ARTICLE_2.md)) |
-| **Complete the Survey** | 1 | Pending | Complete official contest survey after submission |
+| **Complete the Survey** | 1 | Survey open / ready to submit | [Contest Participant Questionnaire](https://forms.cloud.microsoft/r/AGuRKF5Jpn) (submitted via Open Exchange listing: [ShelfWatch on Open Exchange](https://openexchange.intersystems.com/package/ShelfWatch-%E2%80%94-Holiday-Rush-Warehouse-Command)) |
 
 ---
 

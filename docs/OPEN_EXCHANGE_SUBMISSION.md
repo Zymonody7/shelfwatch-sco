@@ -19,5 +19,5 @@ ShelfWatch turns CrunchCo's raw purchase orders, supply shipments, lot expiratio
 - [x] Host Online Demo on a public VM (`docker compose up -d --build`) and add URL to `README.md` (`http://82.157.10.235:52773/shelfwatch/`).
 - [x] Upload `docs/shelfwatch-demo.mp4` to YouTube, and paste link in `README.md` & `DC_ARTICLE_2.md` (`https://youtu.be/b1JrnXAI0sw`).
 - [x] Publish `docs/DC_ARTICLE_1.md` and `docs/DC_ARTICLE_2.md` on Developer Community (+3 pts total).
-- [ ] Complete the official Holiday Rush contest survey (+1 pt).
-- [ ] Submit application on `openexchange.intersystems.com` and mark **Submit to Contest #50** before **2026-12-20**.
+- [ ] Complete the official Holiday Rush contest survey ([Contest Survey](https://forms.cloud.microsoft/r/AGuRKF5Jpn)) (+1 pt).
+- [x] Submit application on `openexchange.intersystems.com` and mark **Submit to Contest #50** before **2026-12-20** ([ShelfWatch on Open Exchange](https://openexchange.intersystems.com/package/ShelfWatch-%E2%80%94-Holiday-Rush-Warehouse-Command)).
