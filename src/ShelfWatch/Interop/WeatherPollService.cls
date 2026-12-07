@@ -37,13 +37,20 @@ Method OnProcessInput(pInput As %RegisteredObject, Output pOutput As %Registered
 
 ClassMethod FetchWeatherPayload(pMode As %String = "live", pCustomHumidity As %Numeric = 78) As %String [ Language = python ]
 {
-    import datetime, json, uuid
+    import datetime, json, uuid, iris
 
     loc_id = "LOC-WARE-001"
     now_str = datetime.datetime.utcnow().strftime("%Y-%m-%d %H:%M:%S")
     uid_suffix = datetime.datetime.utcnow().strftime("%Y%m%d%H%M%S") + "-" + uuid.uuid4().hex[:4]
 
     if pMode == "storm":
+        # Anchor storm reading +1 hour after latest recorded snapshot point
+        max_rec = list(iris.sql.exec("SELECT MAX(recordedAt) FROM SC_Data.WeatherReading"))[0][0]
+        try:
+            base_dt = datetime.datetime.strptime(str(max_rec)[:19], "%Y-%m-%d %H:%M:%S")
+            now_str = (base_dt + datetime.timedelta(hours=1)).strftime("%Y-%m-%d %H:%M:%S")
+        except Exception:
+            now_str = "2026-12-11 12:00:00"
         hum = round(float(pCustomHumidity or 78.0), 1)
         temp = 11.4
         dew = round(temp - ((100.0 - hum) / 5.0), 1)

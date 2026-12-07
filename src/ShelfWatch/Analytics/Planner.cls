@@ -38,7 +38,7 @@ ClassMethod GetNextLot(pProductId As %String, pAsOf As %String = "2026-12-11", p
 
     hum_rows = list(iris.sql.exec(
         "SELECT TOP 1 humidityPct, temperatureC, riskLevel, recordedAt, source "
-        "FROM SC_Data.WeatherReading ORDER BY recordedAt DESC, ID DESC"
+        "FROM SC_Data.WeatherReading ORDER BY ID DESC"
     ))
     cur_hum = float(hum_rows[0][0]) if hum_rows else 61.9
     cur_risk = hum_rows[0][2] if hum_rows else "WATCH"
@@ -314,13 +314,13 @@ ClassMethod GetSuppliers() As %String [ Language = python ]
     for prod_id, item_id in iris.sql.exec("SELECT DISTINCT productId, itemId FROM SC_Data.BOM"):
         bom_baskets.setdefault(item_id, set()).add(prod_id)
 
-    open_rev_by_basket = {}
-    for pid, v in iris.sql.exec(
-        "SELECT l.productId, SUM(l.value) FROM SC_Data.SalesOrderLine l "
-        "JOIN SC_Data.SalesOrder o ON l.salesOrderId=o.uid "
-        "WHERE o.orderStatus IN ('Open','PartialShip') GROUP BY l.productId"
+    # Open Purchase Order spend per supplier
+    open_po_by_sup = {}
+    for sid, cnt, val in iris.sql.exec(
+        "SELECT supplierId, COUNT(*), COALESCE(SUM(orderValue),0) "
+        "FROM SC_Data.PurchaseOrder WHERE orderStatus='Open' GROUP BY supplierId"
     ):
-        open_rev_by_basket[pid] = float(v or 0)
+        open_po_by_sup[sid] = (int(cnt or 0), round(float(val or 0), 2))
 
     # Which parts each supplier delivers (from PurchaseOrderLine)
     sup_parts = {}
@@ -385,7 +385,7 @@ ClassMethod GetSuppliers() As %String [ Language = python ]
         baskets = set()
         for p in parts:
             baskets |= bom_baskets.get(p, set())
-        exposed_rev = round(sum(open_rev_by_basket.get(b, 0.0) for b in baskets), 2)
+        po_cnt, exposed_rev = open_po_by_sup.get(uid, (0, 0.0))
         in_transit_sorted = sorted(s["inTransitList"], key=lambda x: (-int(x["delayed"]), -x["delayDays"]))
 
         out.append({
@@ -400,6 +400,7 @@ ClassMethod GetSuppliers() As %String [ Language = python ]
             "avgDaysLate": avg_late,
             "inTransitCount": s["inTransit"],
             "delayedInTransitCount": s["delayedInTransit"],
+            "openPoCount": po_cnt,
             "suppliedParts": [{"uid": p, "name": prod_names.get(p, p)} for p in parts],
             "impactedBaskets": [{"uid": b, "name": prod_names.get(b, b)} for b in sorted(baskets)],
             "exposedOpenRevenue": exposed_rev,
@@ -417,7 +418,7 @@ ClassMethod GetHumidityStatus() As %String [ Language = python ]
     readings = []
     rs = iris.sql.exec(
         "SELECT uid, locationId, recordedAt, temperatureC, humidityPct, dewPointC, riskLevel, source "
-        "FROM SC_Data.WeatherReading ORDER BY recordedAt ASC, ID ASC"
+        "FROM SC_Data.WeatherReading ORDER BY ID ASC"
     )
     for uid, loc, rec, temp, hum, dew, risk, src in rs:
         readings.append({
@@ -698,13 +699,12 @@ ClassMethod GetMorningBrief(pAsOf As %String = "2026-12-11", pMinDays As %Intege
 
     worst_sups = [s for s in sup_data["suppliers"] if s["onTimeRate"] < 75.0]
     for s in worst_sups[:2]:
-        bnames = ", ".join(b["uid"] for b in s["impactedBaskets"][:3])
         actions.append({
             "priority": 1 if s["onTimeRate"] < 62.0 else 2,
             "severity": "critical" if s["onTimeRate"] < 62.0 else "warning",
             "category": "Supplier",
             "title": f"{s['name']} ({s['uid']}) at {s['onTimeRate']}% on-time ({s['delayedInTransitCount']} delayed in transit)",
-            "detail": f"Impacts {bnames} — ${s['exposedOpenRevenue']:,.0f} in open customer orders exposed.",
+            "detail": f"{s['lateCount']} late deliveries (avg +{s['avgDaysLate']}d) — ${s['exposedOpenRevenue']:,.0f} in open POs across {s['openPoCount']} orders.",
             "targetView": "suppliers",
         })
 
@@ -716,7 +716,7 @@ ClassMethod GetMorningBrief(pAsOf As %String = "2026-12-11", pMinDays As %Intege
             "severity": "warning" if b["maxPackableBaskets"] < 200 else "info",
             "category": "FEFO",
             "title": f"{b['name']} ({b['uid']}) limited to {b['maxPackableBaskets']} packable baskets",
-            "detail": f"Bottleneck: {bn.get('itemId','')} ({bn.get('name','')}) has {bn.get('shippableQty',0):.0f} shippable units after 21-day cutoff.",
+            "detail": f"Bottleneck: {bn.get('itemId','')} — {bn.get('name','')} has {bn.get('shippableQty',0):.0f} shippable units after 21-day cutoff.",
             "targetView": "fefo",
         })
 

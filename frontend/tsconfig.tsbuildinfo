@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/api/client.ts","./src/components/scokpidrawer.tsx","./src/components/topnav.tsx","./src/views/humidityview.tsx","./src/views/morningbriefview.tsx","./src/views/pickdeskview.tsx","./src/views/suppliersview.tsx"],"version":"5.9.3"}

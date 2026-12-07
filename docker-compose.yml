@@ -26,5 +26,9 @@ services:
       - type: bind
         source: ./webgateway
         target: /webgateway-shared
+      - type: bind
+        source: ./frontend/dist
+        target: /var/www/html/shelfwatch
+        read_only: true
     depends_on:
       - sco
