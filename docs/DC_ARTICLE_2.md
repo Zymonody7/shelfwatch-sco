@@ -4,11 +4,11 @@
 
 ---
 
-In our [first architecture article](#), we showed how **ShelfWatch** wires 17 CrunchCo datasets, 11 DeepSee Cubes, 5 native SCO Business KPIs, Embedded Python FEFO/BOM planning, and an IRIS Interoperability weather alert pipeline into `containers.intersystems.com/intersystems/supplychainorchestrator-community:2026.1-1.7.3`.
+In our [first architecture article](https://community.intersystems.com/post/shelfwatch-turning-crunchcos-supply-chain-data-monday-morning-control-tower-intersystems-sco), we showed how **ShelfWatch** wires 17 CrunchCo datasets, 11 DeepSee Cubes, 5 native SCO Business KPIs, Embedded Python FEFO/BOM planning, and an IRIS Interoperability weather alert pipeline into `containers.intersystems.com/intersystems/supplychainorchestrator-community:2026.1-1.7.3`.
 
-In this companion walkthrough (see the **3-minute demo video** below), we put those pieces through Sam's exact Monday-morning routine on **December 11, 2026**:
+In this companion walkthrough (see the **demo video** below), we put those pieces through Sam's exact Monday-morning routine on **December 11, 2026**:
 
-**[Insert Embedded 3-Minute Demo Video Here]**
+**[Watch ShelfWatch Demo on YouTube (2m18s)](https://youtu.be/b1JrnXAI0sw)**
 
 ### What Happens in the Video
 

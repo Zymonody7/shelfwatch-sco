@@ -68,9 +68,13 @@ Warehouse managers rarely forward a browser URL to finance or regional ops—the
 
 ## 5. Lessons Learned Building on SCO CE `2026.1-1.7.3`
 
-Along the way we verified several practical guardrails on the Community Edition image (and documented two new non-duplicate bug reports in `docs/BUG_REPORTS.md`):
+Along the way we verified several practical guardrails on the Community Edition image and filed two verified non-duplicate bug reports ([Issue #40](https://github.com/intersystems-community/sco-bug-reports/issues/40) and [Issue #41](https://github.com/intersystems-community/sco-bug-reports/issues/41), reproduced in [`docs/BUG_REPORTS.md`](https://github.com/Zymonody7/shelfwatch-sco/blob/main/docs/BUG_REPORTS.md)):
 1. Enable `DeepSeeEnabled = 1` on `/csp/sc` and clear `ChangePassword = 0` on `SuperUser` during automated container bootstrap.
 2. When creating custom SCO objects via `/scmodel/v1/objects`, pass `"required": 0|1`, keep descriptions alphanumeric, and trigger `POST /updatecustomapi`—and note that custom objects omit `Parameter DSTIME = "AUTO"`, so call `%BuildCube` after ingesting custom rows.
 3. On `SC.Data.Issue`, keep `description <= 128` chars and match `VALUELIST` constraints (`triggerType` in `{KPI, externalEvent, BPL, API}`; `resolutionType` in `{manual, bpl, noLongerValid}`).
 
-Try it in one command with `docker compose up -d --build`, then open `http://localhost:52773/shelfwatch/`.
+- **GitHub Repository:** [Zymonody7/shelfwatch-sco](https://github.com/Zymonody7/shelfwatch-sco)
+- **Live Online Demo:** <http://82.157.10.235:52773/shelfwatch/>
+- **3-Minute Demo Video:** <https://youtu.be/b1JrnXAI0sw>
+
+Try it locally in one command with `docker compose up -d --build`, then open `http://localhost:52773/shelfwatch/`.

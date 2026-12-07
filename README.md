@@ -132,9 +132,9 @@ curl -s -u SuperUser:SYS "http://localhost:52773/api/SC/scbi/v1/kpi/values/Suppl
 | **Find a Bug in SCO** | 3 | Filed (2 verified bugs) | Issue [#40](https://github.com/intersystems-community/sco-bug-reports/issues/40) (`DSTIME=AUTO` omitted on custom objects) & Issue [#41](https://github.com/intersystems-community/sco-bug-reports/issues/41) (`irispython` `ModuleNotFoundError` on `arm64`) — full repro in [`docs/BUG_REPORTS.md`](docs/BUG_REPORTS.md) |
 | **Online Demo** | 2 | **Live** | Public interactive dashboard: [**http://82.157.10.235:52773/shelfwatch/**](http://82.157.10.235:52773/shelfwatch/) |
 | **Implement an InterSystems Community Idea** | 4 | **Implemented** | Implements [**DPI-I-282: PDF reports for IRIS BI**](https://ideas.intersystems.com/ideas/DPI-I-282) (`Community Opportunity`) — interactive widget organizer & pure-Python PDF 1.4 report generator ([`PdfReport.cls`](src/ShelfWatch/Analytics/PdfReport.cls), [`PdfReportModal.tsx`](frontend/src/components/PdfReportModal.tsx), `POST /api/shelfwatch/v1/reports/pdf`) |
-| **Video Demo** | 3 | Recorded (ready to upload) | Narrated ~2m demo MP4 generated at `docs/shelfwatch-demo.mp4` via [`scripts/record_demo_video.py`](scripts/record_demo_video.py) following [`docs/DEMO_VIDEO_SCRIPT.md`](docs/DEMO_VIDEO_SCRIPT.md) *(add YouTube link once uploaded)* |
-| **First Article on Developer Community** | 2 | Draft ready | Technical architecture article in [`docs/DC_ARTICLE_1.md`](docs/DC_ARTICLE_1.md) *(add DC URL once posted)* |
-| **Second Article on Developer Community** | 1 | Draft ready | Monday-morning video walkthrough companion in [`docs/DC_ARTICLE_2.md`](docs/DC_ARTICLE_2.md) *(add DC URL once posted)* |
+| **Video Demo** | 3 | **Published** | Narrated 2m18s demo uploaded to YouTube: [**Watch on YouTube**](https://youtu.be/b1JrnXAI0sw) ([`docs/DEMO_VIDEO_SCRIPT.md`](docs/DEMO_VIDEO_SCRIPT.md)) |
+| **First Article on Developer Community** | 2 | **Published** | [**Architecture Article on Developer Community**](https://community.intersystems.com/post/shelfwatch-turning-crunchcos-supply-chain-data-monday-morning-control-tower-intersystems-sco) ([`docs/DC_ARTICLE_1.md`](docs/DC_ARTICLE_1.md)) |
+| **Second Article on Developer Community** | 1 | **Published** | [**Video Walkthrough Article on Developer Community**](https://community.intersystems.com/post/watch-shelfwatch-action-2-minutes-sam-monday-morning) ([`docs/DC_ARTICLE_2.md`](docs/DC_ARTICLE_2.md)) |
 | **Complete the Survey** | 1 | Pending | Complete official contest survey after submission |
 
 ---
