@@ -27,7 +27,7 @@
 Requires Docker Desktop (supports both `linux/amd64` and `linux/arm64` Apple Silicon).
 
 ```bash
-git clone https://github.com/<your-handle>/shelfwatch-sco.git
+git clone https://github.com/Zymonody7/shelfwatch-sco.git
 cd shelfwatch-sco
 docker compose up -d --build
 ```

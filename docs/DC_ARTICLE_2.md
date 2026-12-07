@@ -24,7 +24,7 @@ In this companion walkthrough (see the **3-minute demo video** below), we put th
 ### Run It Locally in One Command
 
 ```bash
-git clone https://github.com/<your-handle>/shelfwatch-sco.git
+git clone https://github.com/Zymonody7/shelfwatch-sco.git
 cd shelfwatch-sco
 docker compose up -d --build
 ```

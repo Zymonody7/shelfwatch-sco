@@ -13,7 +13,7 @@ ShelfWatch turns CrunchCo's raw purchase orders, supply shipments, lot expiratio
 `Supply Chain Orchestrator`, `InterSystems IRIS`, `Embedded Python`, `Interoperability`, `Business Intelligence`, `FEFO`, `Supply Chain`, `Contest`
 
 ## Pre-Submission Checklist (Do Before Clicking Submit)
-- [ ] Push GitHub repository (`Zymonody7/shelfwatch-sco` or your chosen repo) and verify `README.md` renders screenshots cleanly.
+- [x] Push GitHub repository (`Zymonody7/shelfwatch-sco`) and verify `README.md` renders screenshots cleanly.
 - [ ] File the 2 bug reports from `docs/BUG_REPORTS.md` on `intersystems-community/sco-bug-reports` and paste the issue URLs into `README.md` Bonus Table.
 - [x] Pick and implement/link 1 relevant `ideas.intersystems.com` Community Idea in `README.md` Bonus Table (+4 pts) — implemented [**DPI-I-282: PDF reports for IRIS BI**](https://ideas.intersystems.com/ideas/DPI-I-282).
 - [ ] Host Online Demo on a public VM (`docker compose up -d --build`) and add URL to `README.md` (+2 pts).
